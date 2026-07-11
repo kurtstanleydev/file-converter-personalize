@@ -8,6 +8,8 @@ import FileCard from './components/FileCard';
 import EditorDrawer from './components/EditorDrawer';
 import CloudIntegration from './components/CloudIntegration';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const generateUUID = () => {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
     const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
@@ -132,7 +134,7 @@ export default function App() {
           formData.append('file', f.fileObject);
         }
 
-        const response = await fetch('http://localhost:5000/api/upload', {
+        const response = await fetch(`${API_BASE_URL}/api/upload`, {
           method: 'POST',
           body: formData
         });
@@ -185,7 +187,7 @@ export default function App() {
     // Call server to delete files for privacy / auto-destruct bypass
     if (fileToRemove.jobId) {
       try {
-        await fetch('http://localhost:5000/api/delete', {
+        await fetch(`${API_BASE_URL}/api/delete`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -197,7 +199,7 @@ export default function App() {
 
         if (fileToRemove.status === 'completed' && fileToRemove.downloadUrl) {
           const convertedName = fileToRemove.downloadUrl.split('/').pop();
-          await fetch('http://localhost:5000/api/delete', {
+          await fetch(`${API_BASE_URL}/api/delete`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -233,7 +235,7 @@ export default function App() {
     );
 
     try {
-      const response = await fetch('http://localhost:5000/api/convert', {
+      const response = await fetch(`${API_BASE_URL}/api/convert`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -264,7 +266,7 @@ export default function App() {
   const pollConversionStatus = (id, jobId, filename) => {
     const timer = setInterval(async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/status/${jobId}/${filename}`);
+        const res = await fetch(`${API_BASE_URL}/api/status/${jobId}/${filename}`);
         if (!res.ok) throw new Error('Failed to fetch status');
         
         const data = await res.json();
@@ -394,7 +396,7 @@ export default function App() {
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
                     {files.some(f => f.status === 'completed') && (
                       <a 
-                        href={`http://localhost:5000/api/download-all/${sessionJobId}`} 
+                        href={`${API_BASE_URL}/api/download-all/${sessionJobId}`} 
                         className="btn btn-cyan"
                         style={{ textDecoration: 'none' }}
                         download

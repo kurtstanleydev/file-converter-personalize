@@ -4,6 +4,8 @@ import {
   RefreshCw, Download, CloudUpload, AlertTriangle, CheckCircle2, Clock 
 } from 'lucide-react';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const formatOptions = {
   image: ['webp', 'png', 'jpeg', 'svg'],
   video: ['mp4', 'mkv', 'avi', 'mov', 'mp3', 'wav', 'flac'],
@@ -159,7 +161,7 @@ export default function FileCard({
               </div>
 
               <a 
-                href={`http://localhost:5000${file.downloadUrl}`} 
+                href={`${API_BASE_URL}${file.downloadUrl}`} 
                 download
                 className="btn btn-cyan btn-icon"
                 title="Download file"
