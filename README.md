@@ -4,82 +4,70 @@
   [ HEIC · JPG · PNG · WebP · MP4 · MOV · MP3 · FLAC · PDF · DOCX · TXT · ZIP · 7Z · RAR ]
                                           │
                                           ▼
-                   LOCAL NODE / EXPRESS CONVERSION ENGINE
+                   SELF-HOSTED NODE / EXPRESS WORKBENCH
              sharp · FFmpeg · pdf-lib · mammoth · Tesseract · 7za
                                           │
                                           ▼
-            [ Converted Output / Batch ZIP ]   ──►   [ 1-Hour Auto-Shred ]
+            [ Converted File / Batch ZIP ]   ──►   [ 1-Hour Auto-Shred ]
 ```
 
-**Self-hosted multi-format conversion workbench for images, audio, video, documents, OCR, archives, and ID3/EXIF metadata — with automatic 1-hour privacy shredding.**
+**Drop any file in. Tweak it in place. Convert it locally. Shred it automatically.**
 
----
+No sketchy cloud converter popups, no "3 free conversions left today" paywalls, and no uploading private contracts or family HEIC photos to a stranger's server. **File Converter Personalize** pairs a **React 19 + Vite 8** workbench with an all-in-one local **Node.js / Express** engine whose native binaries (`ffmpeg`, `ffprobe`, `7za`) install automatically via npm.
 
-Skip ad-ridden cloud converter sites, arbitrary file-count paywalls, and handing private PDFs or photos to third-party servers. **File Converter Personalize** runs entirely on your own machine (or private host), pairing a **React 19 + Vite 8** drag-and-drop workbench with a local **Node.js / Express** conversion engine powered by `sharp`, bundled `FFmpeg`, `pdf-lib`, `Tesseract.js`, and `7-Zip`.
+## What You Can Throw At It
 
-## Supported Format & Processing Matrix
-
-| Domain | Engine | Input / Output Formats | Built-In Tweaks & Controls |
+| Domain | Engine | Formats | Per-File Editor Drawer Controls |
 | :--- | :--- | :--- | :--- |
-| **Images** | `sharp`, `heic-convert` | `HEIC`, `HEIF`, `JPG`, `PNG`, `WebP` -> `JPG`, `PNG`, `WebP`, `SVG` wrapper | Crop, resize (aspect-safe), rotate, horizontal/vertical flip, grayscale, invert, quality/compression tuning, EXIF metadata stripping |
-| **Audio & Video** | `fluent-ffmpeg` + bundled `ffmpeg`/`ffprobe` | Media -> `MP4` (`libx264`/`aac`), `MOV`, `MKV`, `AVI`, `MP3` (`libmp3lame`), `WAV`, `FLAC`, `M4A` | Start/duration trimming, video bitrate, FPS, output resolution, audio bitrate, sample rate, channel count |
-| **Documents & eBooks** | `pdf-lib`, `pdf-parse`, `mammoth`, `docx`, `adm-zip` | `DOCX -> PDF`, `PDF -> DOCX`, `PDF -> PDF` (smart object-stream compression), `TXT -> PDF/DOCX`, `PDF -> TXT`, `TXT/DOCX/PDF -> EPUB` | WinAnsi text sanitization, automatic page-flow wrapping, standards-compliant uncompressed `mimetype` EPUB packaging |
-| **OCR** | `tesseract.js` | Scanned images -> `.txt` or `.docx` | Configurable language code (defaults to `eng`) |
-| **Archives** | `adm-zip`, `node-7z` + `7zip-bin` | Unpack `ZIP`, `7Z`, `RAR` -> extracted `.zip`; pack folders -> `ZIP`, `7Z` | Bundled `7za` binary — no manual system 7-Zip install required |
-| **Metadata** | `music-metadata`, `node-id3`, `sharp` | Audio (`MP3`, `FLAC`, `M4A`, `WAV`) & Image (`JPG`, `PNG`) inspection | In-place MP3 ID3 tag editing (`title`, `artist`, `album`, `genre`) + EXIF presence detection |
+| **Images** | `sharp`, `heic-convert` | `HEIC`, `HEIF`, `JPG`, `PNG`, `WebP` &rarr; `JPG`, `PNG`, `WebP`, `SVG` | Crop, aspect-safe resize, rotate, flip H/V, grayscale, invert, quality slider, EXIF privacy strip |
+| **Audio & Video** | `fluent-ffmpeg` + bundled `ffmpeg` / `ffprobe` | `MP4`, `MOV`, `MKV`, `AVI`, `MP3`, `WAV`, `FLAC`, `M4A` | Start/duration trim, video bitrate, FPS, resolution, audio bitrate, sample rate, channel count |
+| **Docs & eBooks** | `pdf-lib`, `pdf-parse`, `mammoth`, `docx`, `adm-zip` | `DOCX ↔ PDF`, `PDF` smart compress, `TXT → PDF/DOCX`, `PDF → TXT`, `TXT/DOCX/PDF → EPUB` | WinAnsi sanitization, wrapped page flow, object-stream PDF compression, valid uncompressed-`mimetype` EPUB packaging |
+| **OCR** | `tesseract.js` | Scanned images &rarr; `.txt` or `.docx` | Selectable OCR language code (default `eng`) |
+| **Archives** | `adm-zip`, `node-7z` + `7zip-bin` | Unpack `ZIP`, `7Z`, `RAR` &rarr; `.zip`; pack folders &rarr; `ZIP` or `7Z` | Zero manual 7-Zip install required |
+| **Metadata** | `music-metadata`, `node-id3`, `sharp` | Inspect audio/image specs; edit `.mp3` ID3 tags | Update `title`, `artist`, `album`, `genre` in place; inspect image dimensions & EXIF presence |
 
-## Privacy-First Auto-Destruct Pipeline
+## Privacy Shredder (`server/cleanup.js`)
 
-Every upload is isolated inside a per-job UUID directory under `server/uploads/` and `server/converted/` (capped at **100 MB** per file via Multer). [`server/cleanup.js`](server/cleanup.js) starts an automated shredder at boot that sweeps both directories **every 10 minutes** and permanently removes any file or job folder older than **1 hour**.
+- Every upload lives inside an isolated UUID job folder (`100 MB` max file limit).
+- Every **10 minutes**, the background shredder sweeps `server/uploads/` and `server/converted/` and permanently deletes anything older than **1 hour**.
+- Don't want to wait? Hit `POST /api/delete` from the UI to wipe an uploaded or converted file immediately.
 
-## REST API Surface (`server/server.js`)
+## Two-Terminal Quick Start
 
-| Method & Route | Purpose |
-| :--- | :--- |
-| `POST /api/upload` | Accepts a file (`multipart/form-data`), creates a `jobId`, and immediately returns extracted metadata |
-| `GET /api/metadata/:jobId/:filename` | Reads audio/image metadata for an uploaded file |
-| `POST /api/metadata/edit` | Writes updated ID3 tags directly to an uploaded `.mp3` and returns refreshed metadata |
-| `POST /api/convert` | Queues an asynchronous conversion job with format-specific options (crop, trim, bitrate, OCR language, archive mode) |
-| `GET /api/status/:jobId/:filename` | Polls real-time job status and progress (`processing`, `completed`, `failed`) |
-| `GET /api/download/:jobId/:filename` | Streams a single converted artifact back to the client |
-| `GET /api/download-all/:jobId` | Packages all converted files in a job session into a single batch `.zip` download |
-| `POST /api/delete` | Immediately shreds an uploaded or converted file before the 1-hour auto-destruct window |
-
-## Project Layout
-
-```text
-├── client/                  # React 19 + Vite 8 + Lucide UI
-│   └── src/components/      # DropZone, FileCard, EditorDrawer, CloudIntegration
-└── server/                  # Express 4 conversion & shredding backend
-    ├── server.js            # Upload, metadata, job queue & download endpoints
-    ├── converters.js        # Image, Media, Document/EPUB, OCR, Archive & Metadata engines
-    └── cleanup.js           # 10-minute interval / 1-hour TTL auto-destruct scheduler
-```
-
-## Quick Start
-
-Requires **Node.js 18+**. All native conversion binaries (`ffmpeg`, `ffprobe`, `7za`) install automatically via npm.
+Requires **Node.js 18+**.
 
 ```bash
 git clone https://github.com/kurtstanleydev/file-converter-personalize.git
 cd file-converter-personalize
 ```
 
-**Terminal 1 — Backend API (`:5000`):**
-
 ```bash
-cd server
-npm install
-npm run dev
+# Terminal 1 — Conversion API (:5000)
+cd server && npm install && npm run dev
+
+# Terminal 2 — React 19 Workbench (:5173)
+cd client && npm install && npm run dev
 ```
 
-**Terminal 2 — Frontend Workbench (`:5173`):**
+*(Point `VITE_API_URL` in `client/.env` to your server URL if hosting on a LAN box or VPS.)*
 
-```bash
-cd client
-npm install
-# Optional: set VITE_API_URL=http://localhost:5000 in client/.env if hosting remotely
-npm run dev
+<details>
+<summary><strong>REST API Endpoints &amp; Project Layout</strong></summary>
+
+| Method & Route | Action |
+| :--- | :--- |
+| `POST /api/upload` | Upload a file (`multipart/form-data`), allocate a `jobId`, and return extracted metadata |
+| `GET /api/metadata/:jobId/:filename` | Inspect audio/image metadata |
+| `POST /api/metadata/edit` | Write updated MP3 ID3 tags in place |
+| `POST /api/convert` | Queue an async conversion job with format-specific options |
+| `GET /api/status/:jobId/:filename` | Poll job status (`processing`, `completed`, `failed`) |
+| `GET /api/download/:jobId/:filename` | Download a single converted file |
+| `GET /api/download-all/:jobId` | Download all converted outputs in the session as one `.zip` |
+| `POST /api/delete` | Immediately shred an uploaded or converted file |
+
+```text
+├── client/   # React 19 + Vite 8 UI (DropZone, FileCard, EditorDrawer, CloudIntegration)
+└── server/   # Express API (server.js, converters.js, cleanup.js)
 ```
 
-Open `http://localhost:5173`, drop in any supported file, tune per-file options in the **Editor Drawer**, and convert locally.
+</details>
