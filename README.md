@@ -1,12 +1,17 @@
-<div align="center">
+# Universal File Converter
 
-<img src="client/src/assets/hero.png" alt="Universal File Converter" width="780" />
+```text
+  [ HEIC · JPG · PNG · WebP · MP4 · MOV · MP3 · FLAC · PDF · DOCX · TXT · ZIP · 7Z · RAR ]
+                                          │
+                                          ▼
+                   LOCAL NODE / EXPRESS CONVERSION ENGINE
+             sharp · FFmpeg · pdf-lib · mammoth · Tesseract · 7za
+                                          │
+                                          ▼
+            [ Converted Output / Batch ZIP ]   ──►   [ 1-Hour Auto-Shred ]
+```
 
-<h1>Universal File Converter</h1>
-
-<p><strong>Self-hosted multi-format conversion workbench for images, audio, video, documents, OCR, archives, and ID3/EXIF metadata — with automatic 1-hour privacy shredding.</strong></p>
-
-</div>
+**Self-hosted multi-format conversion workbench for images, audio, video, documents, OCR, archives, and ID3/EXIF metadata — with automatic 1-hour privacy shredding.**
 
 ---
 
