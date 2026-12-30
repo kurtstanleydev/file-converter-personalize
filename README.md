@@ -1,15 +1,8 @@
-# Universal File Converter
+<div align="center">
 
-```text
-  [ HEIC · JPG · PNG · WebP · MP4 · MOV · MP3 · FLAC · PDF · DOCX · TXT · ZIP · 7Z · RAR ]
-                                          │
-                                          ▼
-                   SELF-HOSTED NODE / EXPRESS WORKBENCH
-             sharp · FFmpeg · pdf-lib · mammoth · Tesseract · 7za
-                                          │
-                                          ▼
-            [ Converted File / Batch ZIP ]   ──►   [ 1-Hour Auto-Shred ]
-```
+<img src=".github/readme-banner.svg" alt="Universal File Converter — Self-Hosted Multi-Format Engine with 1-Hour Auto-Shred" width="100%" />
+
+</div>
 
 **Drop any file in. Tweak it in place. Convert it locally. Shred it automatically.**
 

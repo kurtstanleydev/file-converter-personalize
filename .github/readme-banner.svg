@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" role="img" aria-label="Universal File Converter — Self-Hosted Multi-Format Engine with 1-Hour Auto-Shred">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090c12"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+      @keyframes flow { 0% { stroke-dashoffset: 32; } 100% { stroke-dashoffset: 0; } }
+      @keyframes shredRing { 0% { stroke-dashoffset: 10; } 100% { stroke-dashoffset: 112; } }
+      .pipe { stroke-dasharray: 5 5; animation: flow 1.2s linear infinite; }
+      .ttl { stroke-dasharray: 126; animation: shredRing 6s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="280" rx="16" fill="url(#bg)"/>
+  <rect x="14" y="14" width="872" height="252" rx="12" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="38" y="52" fill="#f8fafc" font-size="28" font-weight="800" letter-spacing="-0.6" class="sans">Universal File Converter</text>
+  <text x="38" y="74" fill="#94a3b8" font-size="13" class="sans">Self-hosted local engine · Zero cloud uploads · Bundled FFmpeg, Sharp, PDF-Lib, Tesseract &amp; 7-Zip</text>
+
+  <!-- Input Format Chips (Left Column) -->
+  <g transform="translate(38, 98)" font-size="10.5" font-weight="700" class="mono">
+    <rect width="96" height="28" rx="6" fill="#172554" stroke="#3b82f6"/>
+    <text x="16" y="18" fill="#93c5fd">HEIC · PNG</text>
+
+    <rect y="36" width="96" height="28" rx="6" fill="#1e1b4b" stroke="#6366f1"/>
+    <text x="16" y="54" fill="#c7d2fe">MP4 · FLAC</text>
+
+    <rect y="72" width="96" height="28" rx="6" fill="#064e3b" stroke="#10b981"/>
+    <text x="16" y="90" fill="#6ee7b7">PDF · DOCX</text>
+
+    <rect y="108" width="96" height="28" rx="6" fill="#422006" stroke="#f59e0b"/>
+    <text x="18" y="126" fill="#fcd34d">7Z · RAR</text>
+  </g>
+
+  <!-- Animated Input Conduits -->
+  <g fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.85">
+    <path d="M 136 112 C 190 112 190 166 254 166" class="pipe"/>
+    <path d="M 136 148 C 190 148 190 166 254 166" class="pipe"/>
+    <path d="M 136 184 C 190 184 190 166 254 166" class="pipe"/>
+    <path d="M 136 220 C 190 220 190 166 254 166" class="pipe"/>
+  </g>
+
+  <!-- Central Local Processing Engine -->
+  <g transform="translate(256, 108)">
+    <rect width="268" height="118" rx="14" fill="#0d1321" stroke="url(#coreGrad)" stroke-width="1.8"/>
+    <text x="134" y="30" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700" letter-spacing="1.6" class="mono">LOCAL NODE / EXPRESS CORE</text>
+    <text x="134" y="54" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700" class="mono">sharp · fluent-ffmpeg · pdf-lib</text>
+    <text x="134" y="74" text-anchor="middle" fill="#cbd5e1" font-size="11.5" class="mono">mammoth · tesseract.js · 7zip-bin</text>
+    <rect x="26" y="88" width="216" height="18" rx="9" fill="#162136"/>
+    <text x="134" y="100" text-anchor="middle" fill="#93c5fd" font-size="9.5" class="mono">CROP · TRIM · OCR · ID3 · EXIF STRIP</text>
+  </g>
+
+  <!-- Animated Output Conduits -->
+  <g fill="none" stroke="#34d399" stroke-width="1.8" opacity="0.85">
+    <path d="M 526 166 C 570 166 570 132 612 132" class="pipe"/>
+    <path d="M 526 166 C 570 166 570 198 612 198" class="pipe"/>
+  </g>
+
+  <!-- Right Output + Animated 60-Min Auto-Shred Ring -->
+  <g transform="translate(614, 104)">
+    <rect width="248" height="54" rx="10" fill="#0c241d" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="16" y="23" fill="#6ee7b7" font-size="10" font-weight="700" class="mono">CLEAN OUTPUT + BATCH ZIP</text>
+    <text x="16" y="40" fill="#cbd5e1" font-size="10.5" class="mono">WebP · MP4 · EPUB · DOCX · TXT</text>
+
+    <rect y="66" width="248" height="62" rx="10" fill="#231218" stroke="#f43f5e" stroke-opacity="0.5"/>
+    <circle cx="34" cy="97" r="20" fill="none" stroke="#3f1d28" stroke-width="3.5"/>
+    <circle cx="34" cy="97" r="20" fill="none" stroke="#fb7185" stroke-width="3.5" stroke-linecap="round" class="ttl"/>
+    <text x="34" y="101" text-anchor="middle" fill="#fda4af" font-size="9.5" font-weight="700" class="mono">60m</text>
+    <text x="68" y="92" fill="#fda4af" font-size="10.5" font-weight="700" class="mono">AUTO-SHRED ACTIVE</text>
+    <text x="68" y="110" fill="#cbd5e1" font-size="10" class="mono">10m sweep · /api/delete</text>
+  </g>
+</svg>
